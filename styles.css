@@ -16,18 +16,6 @@
   margin: 0;
   padding: 0;
 }
-.logotipos{
-  display:flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 auto;
-}
-.logotipos img{
-  width:64px;
-  height:64px;
-  object-fit: contain;
-  border-radius: var(--radius);
-}
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
@@ -407,4 +395,22 @@ body {
     flex-direction: column;
     align-items: flex-start;
   }
+  .logotipos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.logotipos > img {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  max-width: 64px;
+  max-height: 64px;
+  object-fit: contain;
+  border-radius: 8px;
+}
 }
