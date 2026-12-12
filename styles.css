@@ -400,17 +400,14 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 90px;
+  gap: 50px;
   margin: 0 auto;
 }
 
 .logotipos > img {
   width: 90px;
   height: 64px;
-  max-width: 64px;
-  max-height: 64px;
   object-fit: cover;
   border-radius: 8px;
-  
 }
 }
