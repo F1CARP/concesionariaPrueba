@@ -56,6 +56,7 @@ const autos = [
 
 const catalogoGrid = document.getElementById("catalogo-grid");
 const contadorAutos = document.getElementById("contador-autos");
+const estadoFiltro = document.getElementById("estado-filtro");
 
 const inputBusqueda = document.getElementById("input-busqueda");
 const selectMarca = document.getElementById("select-marca");
@@ -115,6 +116,19 @@ function obtenerAutosFiltrados() {
 
     return coincideMarca && coincideTransmision && coincideTexto;
   });
+}
+
+function actualizarEstadoFiltro(cantidadFiltrada) {
+  const tieneBusqueda = inputBusqueda.value.trim() !== "";
+  const tieneMarca = selectMarca.value !== "todas";
+  const tieneTransmision = selectTransmision.value !== "todas";
+
+  if (!tieneBusqueda && !tieneMarca && !tieneTransmision) {
+    estadoFiltro.textContent = "Mostrando todos";
+    return;
+  }
+
+  estadoFiltro.textContent = `Resultados encontrados: ${cantidadFiltrada} de ${autos.length}`;
 }
 
 function cambiarFotoPrincipal(url, alt, index) {
@@ -189,6 +203,7 @@ function mostrarDetalleAuto(id, hacerScroll = false) {
 function renderizarCatalogo() {
   const filtrados = obtenerAutosFiltrados();
   contadorAutos.textContent = `${filtrados.length} ${filtrados.length === 1 ? "auto" : "autos"}`;
+  actualizarEstadoFiltro(filtrados.length);
   catalogoGrid.innerHTML = "";
 
   if (filtrados.length === 0) {
