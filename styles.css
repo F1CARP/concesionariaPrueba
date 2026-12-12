@@ -400,7 +400,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 24px;
+  gap: 90px;
   margin: 0 auto;
 }
 
@@ -410,7 +410,8 @@ body {
   height: 64px;
   max-width: 64px;
   max-height: 64px;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 8px;
+  
 }
 }
