@@ -404,7 +404,7 @@ body {
   margin: 0 auto;
 }
 
-.logotipos > img {
+.logotipos img {
   flex: 0 0 64px;
   width: 90px;
   height: 64px;
