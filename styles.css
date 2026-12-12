@@ -404,7 +404,7 @@ body {
   margin: 0 auto;
 }
 
-.logotipos > img {
+.logotipos img {
   width: 90px;
   height: 64px;
   object-fit: cover;
