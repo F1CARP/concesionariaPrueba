@@ -70,6 +70,36 @@
 
     <!-- Catálogo de autos disponibles -->
     <section class="catalogo-section">
+      <!-- Catálogo de autos disponibles -->
+    <section class="catalogo-section">
+      <h2>Autos disponibles</h2>
+
+      <div class="filtros-barra" role="region" aria-label="Buscar y filtrar autos">
+        <input
+          type="search"
+          id="input-busqueda"
+          class="filtro-control filtro-busqueda"
+          placeholder="Buscar por marca, modelo, año o color..."
+          aria-label="Buscar autos"
+        />
+
+        <select id="select-marca" class="filtro-control" aria-label="Filtrar por marca">
+          <option value="todas">Todas las marcas</option>
+        </select>
+
+        <select id="select-transmision" class="filtro-control" aria-label="Filtrar por transmisión">
+          <option value="todas">Toda transmisión</option>
+          <option value="automatica">Automática</option>
+          <option value="manual">Manual</option>
+        </select>
+
+        <button type="button" id="btn-limpiar-filtros" class="btn-limpiar">
+          Limpiar
+        </button>
+      </div>
+
+      <div id="catalogo-grid" class="catalogo-grid"></div>
+    </section>
       <h2>Autos disponibles</h2>
       <div id="catalogo-grid" class="catalogo-grid"></div>
     </section>
