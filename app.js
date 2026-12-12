@@ -57,6 +57,11 @@ const autos = [
 const catalogoGrid = document.getElementById("catalogo-grid");
 const contadorAutos = document.getElementById("contador-autos");
 
+const inputBusqueda = document.getElementById("input-busqueda");
+const selectMarca = document.getElementById("select-marca");
+const selectTransmision = document.getElementById("select-transmision");
+const btnLimpiarFiltros = document.getElementById("btn-limpiar-filtros");
+
 const fotoPrincipal = document.getElementById("foto-principal");
 const miniaturasEl = document.getElementById("miniaturas");
 const autoAnioEstado = document.getElementById("auto-anio-estado");
@@ -70,6 +75,47 @@ const autoColor = document.getElementById("auto-color");
 const btnWhatsapp = document.getElementById("btn-whatsapp");
 
 let autoSeleccionadoId = autos[0]?.id ?? null;
+
+function normalizarTexto(texto) {
+  return String(texto || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function poblarSelectMarcas() {
+  const marcasUnicas = [...new Set(autos.map((auto) => auto.marca))].sort((a, b) =>
+    a.localeCompare(b, "es")
+  );
+
+  marcasUnicas.forEach((marca) => {
+    const option = document.createElement("option");
+    option.value = marca;
+    option.textContent = marca;
+    selectMarca.appendChild(option);
+  });
+}
+
+function obtenerAutosFiltrados() {
+  const texto = normalizarTexto(inputBusqueda.value.trim());
+  const marcaElegida = selectMarca.value;
+  const transmisionElegida = selectTransmision.value;
+
+  return autos.filter((auto) => {
+    const coincideMarca = marcaElegida === "todas" || auto.marca === marcaElegida;
+
+    const transmisionNorm = normalizarTexto(auto.transmision);
+    const coincideTransmision =
+      transmisionElegida === "todas" || transmisionNorm.includes(transmisionElegida);
+
+    const textoBuscable = normalizarTexto(
+      `${auto.marca} ${auto.modelo} ${auto.anio} ${auto.color} ${auto.motor} ${auto.transmision}`
+    );
+    const coincideTexto = texto === "" || textoBuscable.includes(texto);
+
+    return coincideMarca && coincideTransmision && coincideTexto;
+  });
+}
 
 function cambiarFotoPrincipal(url, alt, index) {
   fotoPrincipal.src = url;
@@ -131,7 +177,6 @@ function mostrarDetalleAuto(id, hacerScroll = false) {
   renderizarMiniaturas(auto);
   actualizarLinkWhatsapp(auto);
 
-  // Marca la tarjeta activa en la grilla
   document.querySelectorAll(".auto-card").forEach((card) => {
     card.classList.toggle("seleccionado", Number(card.dataset.id) === auto.id);
   });
@@ -142,10 +187,20 @@ function mostrarDetalleAuto(id, hacerScroll = false) {
 }
 
 function renderizarCatalogo() {
-  contadorAutos.textContent = `${autos.length} ${autos.length === 1 ? "auto" : "autos"}`;
+  const filtrados = obtenerAutosFiltrados();
+  contadorAutos.textContent = `${filtrados.length} ${filtrados.length === 1 ? "auto" : "autos"}`;
   catalogoGrid.innerHTML = "";
 
-  autos.forEach((auto) => {
+  if (filtrados.length === 0) {
+    catalogoGrid.innerHTML = `
+      <div class="estado-vacio">
+        No encontramos autos que coincidan con esa búsqueda o filtro.
+      </div>
+    `;
+    return;
+  }
+
+  filtrados.forEach((auto) => {
     const card = document.createElement("article");
     card.className = `auto-card ${auto.id === autoSeleccionadoId ? "seleccionado" : ""}`;
     card.dataset.id = auto.id;
@@ -167,6 +222,18 @@ function renderizarCatalogo() {
   });
 }
 
+inputBusqueda.addEventListener("input", renderizarCatalogo);
+selectMarca.addEventListener("change", renderizarCatalogo);
+selectTransmision.addEventListener("change", renderizarCatalogo);
+
+btnLimpiarFiltros.addEventListener("click", () => {
+  inputBusqueda.value = "";
+  selectMarca.value = "todas";
+  selectTransmision.value = "todas";
+  renderizarCatalogo();
+});
+
+poblarSelectMarcas();
 renderizarCatalogo();
 if (autoSeleccionadoId !== null) {
   mostrarDetalleAuto(autoSeleccionadoId, false);
