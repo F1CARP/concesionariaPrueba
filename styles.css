@@ -16,7 +16,12 @@
   margin: 0;
   padding: 0;
 }
-
+.logotipo img{
+  width:100%;
+  height:220px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
