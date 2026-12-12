@@ -68,39 +68,49 @@
       </div>
     </section>
 
-    <!-- Catálogo de autos disponibles -->
+    <!-- Catálogo y barra de búsqueda -->
     <section class="catalogo-section">
-      <!-- Catálogo de autos disponibles -->
-    <section class="catalogo-section">
-      <h2>Autos disponibles</h2>
-
-      <div class="filtros-barra" role="region" aria-label="Buscar y filtrar autos">
-        <input
-          type="search"
-          id="input-busqueda"
-          class="filtro-control filtro-busqueda"
-          placeholder="Buscar por marca, modelo, año o color..."
-          aria-label="Buscar autos"
-        />
-
-        <select id="select-marca" class="filtro-control" aria-label="Filtrar por marca">
-          <option value="todas">Todas las marcas</option>
-        </select>
-
-        <select id="select-transmision" class="filtro-control" aria-label="Filtrar por transmisión">
-          <option value="todas">Toda transmisión</option>
-          <option value="automatica">Automática</option>
-          <option value="manual">Manual</option>
-        </select>
-
-        <button type="button" id="btn-limpiar-filtros" class="btn-limpiar">
-          Limpiar
-        </button>
+      <div class="catalogo-header">
+        <h2>Autos disponibles</h2>
+        <span id="estado-filtro" class="estado-filtro">Mostrando todos</span>
       </div>
 
-      <div id="catalogo-grid" class="catalogo-grid"></div>
-    </section>
-      <h2>Autos disponibles</h2>
+      <div class="barra-busqueda-card" role="region" aria-label="Buscar y filtrar autos">
+        <div class="busqueda-fila-principal">
+          <div class="campo-buscar">
+            <span class="icono-buscar" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="input-busqueda"
+              class="input-buscar"
+              placeholder="Buscar por marca, modelo, año, color o motor..."
+              aria-label="Buscar autos"
+            />
+          </div>
+          <button type="button" id="btn-limpiar-filtros" class="btn-limpiar">
+            Limpiar filtros
+          </button>
+        </div>
+
+        <div class="filtros-secundarios">
+          <div class="filtro-grupo">
+            <label for="select-marca">Marca</label>
+            <select id="select-marca" class="select-filtro">
+              <option value="todas">Todas las marcas</option>
+            </select>
+          </div>
+
+          <div class="filtro-grupo">
+            <label for="select-transmision">Transmisión</label>
+            <select id="select-transmision" class="select-filtro">
+              <option value="todas">Todas</option>
+              <option value="automatica">Automática</option>
+              <option value="manual">Manual</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div id="catalogo-grid" class="catalogo-grid"></div>
     </section>
   </main>
