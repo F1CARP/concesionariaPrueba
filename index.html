@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concesionaria | Stock Actual</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <h1>AutoStock Concesionaria</h1>
+        <p class="subtitle">Unidades disponibles en salón — Consultá sin compromiso</p>
+      </div>
+      <span id="contador-autos" class="badge">0 autos</span>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Vista detallada del auto seleccionado -->
+    <section id="detalle-auto" class="detalle-card" aria-live="polite">
+      <div class="detalle-grid">
+        <!-- Izquierda: foto grande + miniaturas -->
+        <div class="galeria">
+          <div class="foto-principal-wrap">
+            <img id="foto-principal" src="" alt="" class="foto-principal" />
+          </div>
+          <div id="miniaturas" class="miniaturas" aria-label="Más fotos del vehículo"></div>
+        </div>
+
+        <!-- Derecha: datos y WhatsApp -->
+        <div class="info-auto">
+          <p id="auto-anio-estado" class="etiqueta"></p>
+          <h2 id="auto-titulo">Seleccioná un auto</h2>
+          <p id="auto-precio" class="precio"></p>
+          <p id="auto-descripcion" class="descripcion"></p>
+
+          <dl class="ficha-tecnica">
+            <div>
+              <dt>Kilometraje</dt>
+              <dd id="auto-km">-</dd>
+            </div>
+            <div>
+              <dt>Motor</dt>
+              <dd id="auto-motor">-</dd>
+            </div>
+            <div>
+              <dt>Transmisión</dt>
+              <dd id="auto-transmision">-</dd>
+            </div>
+            <div>
+              <dt>Color</dt>
+              <dd id="auto-color">-</dd>
+            </div>
+          </dl>
+
+          <a
+            id="btn-whatsapp"
+            class="btn-whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de autos disponibles -->
+    <section class="catalogo-section">
+      <h2>Autos disponibles</h2>
+      <div id="catalogo-grid" class="catalogo-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
