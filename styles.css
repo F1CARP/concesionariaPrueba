@@ -29,7 +29,9 @@ body {
   color: var(--text);
   line-height: 1.5;
 }
-
+footer {
+ margin-top: auto;
+}
 .container {
   max-width: 1160px;
   margin: 0 auto;
